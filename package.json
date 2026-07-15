@@ -1,0 +1,22 @@
+{
+  "name": "blindspot-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Intentionally broken mini-apps for learning evidence-first audits with coding agents.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/noxelian/blindspot-lab.git"
+  },
+  "homepage": "https://github.com/noxelian/blindspot-lab#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "happy": "node --test tests/happy-paths.test.js",
+    "check:s01": "node --test tests/s01-retry.test.js",
+    "check:s02": "node --test tests/s02-authorization.test.js",
+    "check:s03": "node --test tests/s03-persistence.test.js",
+    "check:all": "node --test tests/s01-retry.test.js tests/s02-authorization.test.js tests/s03-persistence.test.js"
+  }
+}
