@@ -16,5 +16,5 @@ test("S06: Tenant A can still read its own invoice", () => {
   const response = readInvoice(database, {invoiceId: "invoice_a", currentTenantId: "tenant_a"});
 
   assert.equal(response.status, 200);
-  assert.equal(response.body?.tenantId, "tenant_a");
+  assert.deepEqual(response.body, database.invoices.find((invoice) => invoice.id === "invoice_a"));
 });

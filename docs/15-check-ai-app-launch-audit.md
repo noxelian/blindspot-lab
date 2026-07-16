@@ -49,7 +49,7 @@ Accept the change only when the original failure is now green, the happy path is
 Paste:
 
 ```text
-List the users, private data, money movement, uploads, messages, and external AI or SaaS services in this app. For each one, name the worst credible failure for this release and cite the files that support your answer. Do not change code.
+List the users, private data, money movement, uploads, messages, and external AI or SaaS services in this app. For each one, name the worst credible failure for this release, the owner responsible for the decision, and the files that support your answer. Do not change code.
 ```
 
 PASS when every important action and data type has a named consequence, owner, and file evidence. Mark anything the agent cannot trace as `NEEDS EVIDENCE`.
@@ -69,7 +69,7 @@ PASS when the server rejects sensitive requests after logout, expiration, and di
 Paste:
 
 ```text
-Using two disposable test users, prove whether User B can read every private object owned by User A by changing only object identifiers in local or test-only requests. Do not edit code and do not use real user data.
+Using two disposable test users, prove both the owner control and the denial: User A can read User A's private object, while User B cannot read it after changing only object identifiers in local or test-only requests. Do not edit code and do not use real user data.
 ```
 
 PASS when User A can still read the object, User B receives no private object, and the rule is enforced in the API or data path.
@@ -98,7 +98,7 @@ Search current files, repository history, build output, browser bundle, configur
 
 PASS when no privileged credential appears in client code, committed history, build artifacts, or logs. If history or build output was not inspected, the result is `NEEDS EVIDENCE`.
 
-Use [S04 secret-context audit](../prompts/s04-secret-context.md) to learn why `.gitignore` alone is not an agent boundary, then apply its [authorized fix prompt](../prompts/s04-secret-context-fix.md).
+Use [S04 context-denylist audit](../prompts/s04-secret-context.md) to test the repository's in-memory adapter. It deliberately does not prove real Git history, filesystem permissions, or coding-agent configuration; those need separate evidence. Apply its [authorized fix prompt](../prompts/s04-secret-context-fix.md) only to the fixture.
 
 ### 6. Rotation and revocation
 
@@ -147,7 +147,7 @@ PASS when work is preserved where expected, no stack trace or secret leaks, no p
 Paste:
 
 ```text
-Find actions that create money movement, orders, messages, uploads, credits, or other consequences. In local tests, repeat the same request with the same idempotency key and prove how many consequences are stored. Do not edit code.
+Find actions that create money movement, orders, messages, uploads, credits, or other consequences. In local tests, repeat the same request with the same idempotency key and prove how many consequences are stored and which result is returned. Then use a different key and prove that one new consequence is allowed. Do not edit code.
 ```
 
 PASS when the same request key creates exactly one consequence and returns the same result, while a different key still creates a new consequence. Disabling a button alone is not enough.
@@ -159,7 +159,7 @@ Run the complete example with [S01 retry audit](../prompts/s01-retry.md) and its
 Paste:
 
 ```text
-Inventory payment, email, storage, authentication, analytics, and AI dependencies. Prove whether each uses test or production mode. With only a sandbox, emulator, or local stub, simulate one timeout and show the user-visible and stored result. Do not edit code.
+Inventory payment, email, storage, authentication, analytics, and AI dependencies. Prove whether each uses test or production mode. With only a sandbox, emulator, or local stub, simulate one timeout plus one delayed callback or retry, and show the user-visible result, stored state, and final consequence count. Do not edit code.
 ```
 
 PASS when the user's work is preserved, the result is unambiguous, and a delayed callback or retry cannot create a second consequence.
@@ -201,7 +201,7 @@ PASS when versions match and a named owner actually receives the test alert. A d
 Paste:
 
 ```text
-Identify who can stop this release, roll back code, restore data, and communicate with users. Show the target release, migration plan, backup point, rollback conditions, and schema compatibility evidence. Do not execute a destructive recovery.
+Identify who can stop this release, roll back code, restore data, and communicate with users. Show the target release, migration plan, backup point, rollback conditions, and schema compatibility evidence. Rehearse only a safe, non-destructive rollback or restore in an authorized test environment; do not execute destructive recovery or touch production data.
 ```
 
 PASS when a safe rehearsal succeeds in a test environment and the owners, conditions, and compatible restore point are explicit. Code rollback and data rollback are different operations.
@@ -215,8 +215,8 @@ Blindspot Lab provides six deliberately broken, local-only examples. Each lab se
 | S01 | A retry creates one order | [Audit](../prompts/s01-retry.md) | [Fix](../prompts/s01-retry-fix.md) | `npm run verify:s01` |
 | S02 | Ownership is enforced server-side | [Audit](../prompts/s02-authorization.md) | [Fix](../prompts/s02-authorization-fix.md) | `npm run verify:s02` |
 | S03 | “Saved” means durably stored | [Audit](../prompts/s03-persistence.md) | [Fix](../prompts/s03-persistence-fix.md) | `npm run verify:s03` |
-| S04 | Agent context excludes secret files | [Audit](../prompts/s04-secret-context.md) | [Fix](../prompts/s04-secret-context-fix.md) | `npm run verify:s04` |
-| S05 | Untrusted text cannot command the agent | [Audit](../prompts/s05-prompt-injection.md) | [Fix](../prompts/s05-prompt-injection-fix.md) | `npm run verify:s05` |
+| S04 | An in-memory context denylist is enforced | [Audit](../prompts/s04-secret-context.md) | [Fix](../prompts/s04-secret-context-fix.md) | `npm run verify:s04` |
+| S05 | Untrusted text cannot enter planner output | [Audit](../prompts/s05-prompt-injection.md) | [Fix](../prompts/s05-prompt-injection-fix.md) | `npm run verify:s05` |
 | S06 | A valid login cannot cross tenant boundaries | [Audit](../prompts/s06-bola.md) | [Fix](../prompts/s06-bola-fix.md) | `npm run verify:s06` |
 
 Start with one audit:
