@@ -11,6 +11,10 @@ cd blindspot-lab
 
 > **Do not deploy this repository.** The bugs are deliberate, the data is fake, and every check runs locally without secrets or network access.
 
+## Launch companion guide
+
+Building a real AI-assisted app? Use the [15-check AI app launch audit](docs/15-check-ai-app-launch-audit.md) to turn broad launch advice into copy-paste agent tasks, measurable pass conditions, and a safe audit-first fix loop.
+
 ## The five-minute workflow
 
 You do not need to understand the code before starting.
