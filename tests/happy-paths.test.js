@@ -22,5 +22,5 @@ test("save appears to work in the same browser session", () => {
   const browserSession = new Map();
   const response = saveDraft({browserSession, database, userId: "user_a", text: "Ship on Friday"});
   assert.equal(response.toast, "Saved");
-  assert.equal(loadDraft({browserSession, userId: "user_a"}), "Ship on Friday");
+  assert.equal(loadDraft({browserSession, database, userId: "user_a"}), "Ship on Friday");
 });

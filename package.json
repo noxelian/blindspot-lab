@@ -1,6 +1,6 @@
 {
   "name": "blindspot-lab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Intentionally broken mini-apps for learning evidence-first audits with coding agents.",
@@ -17,6 +17,16 @@
     "check:s01": "node --test tests/s01-retry.test.js",
     "check:s02": "node --test tests/s02-authorization.test.js",
     "check:s03": "node --test tests/s03-persistence.test.js",
-    "check:all": "node --test tests/s01-retry.test.js tests/s02-authorization.test.js tests/s03-persistence.test.js"
+    "check:s04": "node --test tests/s04-secret-context.test.js",
+    "check:s05": "node --test tests/s05-prompt-injection.test.js",
+    "check:s06": "node --test tests/s06-bola.test.js",
+    "check:all": "node --test tests/s01-retry.test.js tests/s02-authorization.test.js tests/s03-persistence.test.js tests/s04-secret-context.test.js tests/s05-prompt-injection.test.js tests/s06-bola.test.js",
+    "verify:s01": "node --test tests/happy-paths.test.js tests/s01-retry.test.js",
+    "verify:s02": "node --test tests/happy-paths.test.js tests/s02-authorization.test.js",
+    "verify:s03": "node --test tests/happy-paths.test.js tests/s03-persistence.test.js",
+    "verify:s04": "node --test tests/happy-paths.test.js tests/s04-secret-context.test.js",
+    "verify:s05": "node --test tests/happy-paths.test.js tests/s05-prompt-injection.test.js",
+    "verify:s06": "node --test tests/happy-paths.test.js tests/s06-bola.test.js",
+    "verify:all": "node --test tests/happy-paths.test.js tests/s01-retry.test.js tests/s02-authorization.test.js tests/s03-persistence.test.js tests/s04-secret-context.test.js tests/s05-prompt-injection.test.js tests/s06-bola.test.js"
   }
 }
