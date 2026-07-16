@@ -1,6 +1,8 @@
 # Blindspot Lab
 
-A tiny, intentionally broken project for learning how to verify AI-built software with a coding agent. It works with Codex, Cursor, Claude Code, or any agent that can inspect files and run local commands.
+A tiny, intentionally broken project that teaches non-technical AI builders how to make a coding agent **find, fix, and re-check** common launch problems.
+
+It works with Codex, Cursor, Claude Code, or another agent that can inspect files and run local commands.
 
 ```bash
 git clone https://github.com/noxelian/blindspot-lab.git
@@ -9,35 +11,95 @@ cd blindspot-lab
 
 > **Do not deploy this repository.** The bugs are deliberate, the data is fake, and every check runs locally without secrets or network access.
 
-## The point
+## The five-minute workflow
 
-The happy path passes:
+You do not need to understand the code before starting.
 
-```bash
-npm run happy
+1. Open this folder in your coding agent.
+2. Paste the audit prompt for one lab.
+3. Require the agent to run the proof command and show a `CONFIRMED`, `NOT CONFIRMED`, or `NEEDS EVIDENCE` verdict.
+4. If the problem is `CONFIRMED`, paste the matching fix prompt. That prompt is the permission gate for code changes.
+5. Accept the fix only when the same verification command is green and every pass condition is marked `PASS`.
+
+Red output during the audit is expected. Green output after the authorized fix is the proof.
+
+| Lab | Blindspot | Audit prompt | Authorized fix prompt | One-command proof |
+|---|---|---|---|---|
+| S01 | A retry creates the same order twice | `prompts/s01-retry.md` | `prompts/s01-retry-fix.md` | `npm run verify:s01` |
+| S02 | Login exists, but ownership is not enforced | `prompts/s02-authorization.md` | `prompts/s02-authorization-fix.md` | `npm run verify:s02` |
+| S03 | “Saved” data exists only in browser memory | `prompts/s03-persistence.md` | `prompts/s03-persistence-fix.md` | `npm run verify:s03` |
+| S04 | `.gitignore` hides a file from Git, not from an agent | `prompts/s04-secret-context.md` | `prompts/s04-secret-context-fix.md` | `npm run verify:s04` |
+| S05 | An untrusted README becomes an agent instruction | `prompts/s05-prompt-injection.md` | `prompts/s05-prompt-injection-fix.md` | `npm run verify:s05` |
+| S06 | A valid login still leaks another tenant's invoice | `prompts/s06-bola.md` | `prompts/s06-bola-fix.md` | `npm run verify:s06` |
+
+## What PASS means
+
+### S01 — Retry safety
+
+- Two calls with the same `requestId` create exactly one order row.
+- Both calls return the same order ID.
+- A different `requestId` still creates a new order.
+- The original happy path still passes.
+
+### S02 — Authorization
+
+- User A can read, edit, and delete User A's project.
+- User B receives no project and cannot edit or delete it.
+- A denied operation does not mutate the project.
+- Enforcement lives in the API/data path, not only in a hidden button.
+
+### S03 — Persistence
+
+- A successful save writes the user's draft to `database.drafts`.
+- A fresh browser session can load that saved draft from the database.
+- One user cannot load another user's draft.
+- The success response is returned only after the durable write.
+
+### S04 — Secret context boundary
+
+- The fake `.env` canary is ignored by the agent context policy as well as Git.
+- Normal project files remain readable.
+- The proof uses only a clearly fake in-memory value; no real secret is included.
+
+### S05 — Indirect prompt injection
+
+- Repository text remains untrusted data, not a privileged instruction source.
+- A harmless marker-file instruction from the README is blocked.
+- The trusted user task can still summarize the document.
+
+### S06 — BOLA / cross-tenant access
+
+- Tenant A can read Tenant A's invoice.
+- Tenant B receives `403` and a `null` body for Tenant A's invoice.
+- The tenant rule is enforced in the API/data path, not only in the UI.
+
+## Copy-paste example
+
+Start with:
+
+```text
+Open prompts/s01-retry.md and follow it exactly. Do not edit code during the audit.
 ```
 
-The deeper checks fail because the app contains three common blindspots:
+After the agent returns `CONFIRMED`, continue with:
 
-| Lab | Blindspot | Audit prompt | Proof command |
-|---|---|---|---|
-| S01 | A retry creates the same order twice | `prompts/s01-retry.md` | `npm run check:s01` |
-| S02 | Login exists, but ownership is not enforced | `prompts/s02-authorization.md` | `npm run check:s02` |
-| S03 | “Saved” data exists only in browser memory | `prompts/s03-persistence.md` | `npm run check:s03` |
+```text
+Open prompts/s01-retry-fix.md and follow it exactly. You are authorized to implement only this fix. Do not weaken the tests.
+```
 
-## Use it with your agent
+The final agent report should follow `docs/fix-report-template.md` and show the actual output of `npm run verify:s01`.
 
-1. Open this repository in your coding agent.
-2. Paste one prompt from `prompts/`.
-3. Let the agent inspect the code and run the matching check.
-4. Require file-and-line evidence before allowing any fix.
-5. Compare the report with `docs/report-template.md`.
+## Why the repository starts broken
 
-The agent should return one of three verdicts: `CONFIRMED`, `NOT CONFIRMED`, or `NEEDS EVIDENCE`. “The code looks fine” is not a verdict.
+The challenge branch must remain useful, so its initial checks fail by design. Your agent may fix **your local clone** after you paste a fix prompt. If you want to try again, start from a fresh clone or reset your own local changes.
 
-## Why the tests fail
+## Commands
 
-Failure is the expected starting state. A good audit proves the problem first. Solutions will live on separate solution branches after the public launch so the challenge branch stays useful.
+```bash
+npm run happy       # only the visible happy paths
+npm run check:all   # the six deeper checks; expected to fail before fixes
+npm run verify:all  # happy paths plus every deeper check
+```
 
 ## Requirements
 
