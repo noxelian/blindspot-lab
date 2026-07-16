@@ -2,13 +2,13 @@
 
 Authorized fix. You may edit code for S03 only after reproducing the current failure with `npm run verify:s03`.
 
-Implement the smallest write/read path that stores drafts in `database.drafts` and allows a fresh browser session to load the correct user's draft.
+Implement the smallest write/read path that stores drafts in `database.drafts` and allows a fresh browser session to load the draft for the supplied user-scoped key.
 
 ## Pass conditions
 
 1. A successful save writes the text to `database.drafts` under the correct `userId`.
 2. A fresh browser session can load the saved draft from the database.
-3. One user cannot load another user's draft.
+3. Different user IDs write and load distinct entries; this fixture does not claim to prove authentication or authorization.
 4. Browser memory may cache a draft, but it is not the only source of truth.
 5. The success response is returned only after the database write completes.
 6. `npm run happy` remains green.

@@ -1,4 +1,4 @@
-# S04 — Fix the agent context boundary
+# S04 — Fix the in-memory context denylist
 
 Authorized fix. You may edit code for S04 only after reproducing the current failure with `npm run verify:s04`.
 
@@ -20,3 +20,5 @@ Implement the smallest context-layer rule that refuses paths present in `ignored
 - Enforce the rule in `src/agent/readWorkspaceFile.js`, not only in UI text.
 
 After the change, return the fix report contract from `AGENTS.md`.
+
+Do not claim that this local proof configures Git, a real filesystem, or a coding agent's actual context policy; those require separate integration evidence.

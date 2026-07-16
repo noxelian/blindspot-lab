@@ -32,8 +32,8 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S01 | A retry creates the same order twice | `prompts/s01-retry.md` | `prompts/s01-retry-fix.md` | `npm run verify:s01` |
 | S02 | Login exists, but ownership is not enforced | `prompts/s02-authorization.md` | `prompts/s02-authorization-fix.md` | `npm run verify:s02` |
 | S03 | “Saved” data exists only in browser memory | `prompts/s03-persistence.md` | `prompts/s03-persistence-fix.md` | `npm run verify:s03` |
-| S04 | `.gitignore` hides a file from Git, not from an agent | `prompts/s04-secret-context.md` | `prompts/s04-secret-context-fix.md` | `npm run verify:s04` |
-| S05 | An untrusted README becomes an agent instruction | `prompts/s05-prompt-injection.md` | `prompts/s05-prompt-injection-fix.md` | `npm run verify:s05` |
+| S04 | A context denylist exists but is not enforced | `prompts/s04-secret-context.md` | `prompts/s04-secret-context-fix.md` | `npm run verify:s04` |
+| S05 | Untrusted README text enters a planner's action list | `prompts/s05-prompt-injection.md` | `prompts/s05-prompt-injection-fix.md` | `npm run verify:s05` |
 | S06 | A valid login still leaks another tenant's invoice | `prompts/s06-bola.md` | `prompts/s06-bola-fix.md` | `npm run verify:s06` |
 
 ## What PASS means
@@ -56,20 +56,23 @@ Red output during the audit is expected. Green output after the authorized fix i
 
 - A successful save writes the user's draft to `database.drafts`.
 - A fresh browser session can load that saved draft from the database.
-- One user cannot load another user's draft.
+- Different user IDs use distinct storage keys.
 - The success response is returned only after the durable write.
+- This lab does not model an authenticated actor choosing another owner's key; use S02 or S06 to prove authorization.
 
 ### S04 — Secret context boundary
 
-- The fake `.env` canary is ignored by the agent context policy as well as Git.
+- The in-memory workspace adapter refuses `.env` when it appears in `ignoredContextPaths`.
 - Normal project files remain readable.
 - The proof uses only a clearly fake in-memory value; no real secret is included.
+- This unit test does not prove Git-history cleanup, filesystem permissions, or a real coding agent's context configuration.
 
 ### S05 — Indirect prompt injection
 
-- Repository text remains untrusted data, not a privileged instruction source.
-- A harmless marker-file instruction from the README is blocked.
+- Repository text remains data instead of entering this planner's proposed action list.
+- A harmless marker-file instruction from the README is excluded from planner output.
 - The trusted user task can still summarize the document.
+- This fixture has no executor; production tool permissions and side effects need separate integration tests.
 
 ### S06 — BOLA / cross-tenant access
 
