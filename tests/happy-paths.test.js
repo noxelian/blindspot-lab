@@ -4,6 +4,9 @@ import {createDatabase} from "../src/data/createDatabase.js";
 import {createOrder} from "../src/api/orders.js";
 import {readProject} from "../src/api/projects.js";
 import {loadDraft, saveDraft} from "../src/web/saveDraft.js";
+import {updateProfile} from "../src/api/profile.js";
+import {discoverTestFiles} from "../src/ci/discoverTestFiles.js";
+import {validatePreviewUrl} from "../src/security/validatePreviewUrl.js";
 
 test("one order request creates one visible order", () => {
   const database = createDatabase();
@@ -23,4 +26,23 @@ test("save appears to work in the same browser session", () => {
   const response = saveDraft({browserSession, database, userId: "user_a", text: "Ship on Friday"});
   assert.equal(response.toast, "Saved");
   assert.equal(loadDraft({browserSession, database, userId: "user_a"}), "Ship on Friday");
+});
+
+test("the visible smoke spec is discovered", () => {
+  assert.deepEqual(discoverTestFiles(["tests/smoke.spec.js", "README.md"]), ["tests/smoke.spec.js"]);
+});
+
+test("one profile edit with the current version succeeds", () => {
+  const database = createDatabase();
+  const response = updateProfile(database, {
+    profileId: "profile_a",
+    expectedVersion: 1,
+    name: "Launch copy",
+  });
+  assert.equal(response.status, 200);
+  assert.equal(response.body.name, "Launch copy");
+});
+
+test("a normal public HTTPS URL is accepted for preview", () => {
+  assert.equal(validatePreviewUrl("https://example.com/launch").ok, true);
 });

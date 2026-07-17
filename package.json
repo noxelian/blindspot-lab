@@ -1,6 +1,6 @@
 {
   "name": "blindspot-lab",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Intentionally broken mini-apps for learning evidence-first audits with coding agents.",
@@ -20,13 +20,19 @@
     "check:s04": "node --test tests/s04-secret-context.test.js",
     "check:s05": "node --test tests/s05-prompt-injection.test.js",
     "check:s06": "node --test tests/s06-bola.test.js",
-    "check:all": "node --test tests/s01-retry.test.js tests/s02-authorization.test.js tests/s03-persistence.test.js tests/s04-secret-context.test.js tests/s05-prompt-injection.test.js tests/s06-bola.test.js",
+    "check:s07": "node --test tests/s07-test-discovery.test.js",
+    "check:s08": "node --test tests/s08-stale-write.test.js",
+    "check:s09": "node --test tests/s09-url-preview.test.js",
+    "check:all": "node --test tests/s01-retry.test.js tests/s02-authorization.test.js tests/s03-persistence.test.js tests/s04-secret-context.test.js tests/s05-prompt-injection.test.js tests/s06-bola.test.js tests/s07-test-discovery.test.js tests/s08-stale-write.test.js tests/s09-url-preview.test.js",
     "verify:s01": "node --test tests/happy-paths.test.js tests/s01-retry.test.js",
     "verify:s02": "node --test tests/happy-paths.test.js tests/s02-authorization.test.js",
     "verify:s03": "node --test tests/happy-paths.test.js tests/s03-persistence.test.js",
     "verify:s04": "node --test tests/happy-paths.test.js tests/s04-secret-context.test.js",
     "verify:s05": "node --test tests/happy-paths.test.js tests/s05-prompt-injection.test.js",
     "verify:s06": "node --test tests/happy-paths.test.js tests/s06-bola.test.js",
-    "verify:all": "node --test tests/happy-paths.test.js tests/s01-retry.test.js tests/s02-authorization.test.js tests/s03-persistence.test.js tests/s04-secret-context.test.js tests/s05-prompt-injection.test.js tests/s06-bola.test.js"
+    "verify:s07": "node --test tests/happy-paths.test.js tests/s07-test-discovery.test.js",
+    "verify:s08": "node --test tests/happy-paths.test.js tests/s08-stale-write.test.js",
+    "verify:s09": "node --test tests/happy-paths.test.js tests/s09-url-preview.test.js",
+    "verify:all": "node --test tests/happy-paths.test.js tests/s01-retry.test.js tests/s02-authorization.test.js tests/s03-persistence.test.js tests/s04-secret-context.test.js tests/s05-prompt-injection.test.js tests/s06-bola.test.js tests/s07-test-discovery.test.js tests/s08-stale-write.test.js tests/s09-url-preview.test.js"
   }
 }

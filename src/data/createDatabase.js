@@ -9,4 +9,8 @@ export const createDatabase = () => ({
     {id: "invoice_b", tenantId: "tenant_b", totalCents: 24000},
   ],
   drafts: new Map(),
+  profiles: [
+    {id: "profile_a", name: "First draft", version: 1},
+    {id: "profile_b", name: "Second draft", version: 1},
+  ],
 });

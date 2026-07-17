@@ -35,6 +35,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S04 | A context denylist exists but is not enforced | `prompts/s04-secret-context.md` | `prompts/s04-secret-context-fix.md` | `npm run verify:s04` |
 | S05 | Untrusted README text enters a planner's action list | `prompts/s05-prompt-injection.md` | `prompts/s05-prompt-injection-fix.md` | `npm run verify:s05` |
 | S06 | A valid login still leaks another tenant's invoice | `prompts/s06-bola.md` | `prompts/s06-bola-fix.md` | `npm run verify:s06` |
+| S07 | Green CI silently skips security tests | `prompts/s07-test-discovery.md` | `prompts/s07-test-discovery-fix.md` | `npm run verify:s07` |
+| S08 | Two open tabs overwrite each other's data | `prompts/s08-stale-write.md` | `prompts/s08-stale-write-fix.md` | `npm run verify:s08` |
+| S09 | A URL preview accepts internal destinations | `prompts/s09-url-preview.md` | `prompts/s09-url-preview-fix.md` | `npm run verify:s09` |
 
 ## What PASS means
 
@@ -80,6 +83,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - Tenant B receives `403` and a `null` body for Tenant A's invoice.
 - The tenant rule is enforced in the API/data path, not only in the UI.
 
+### S07 — Test discovery
+
+- Both `.spec.js` smoke tests and `.test.js` security tests are discovered.
+- Ordinary helpers and source modules are not treated as tests.
+- The proof checks the exact discovered file list instead of trusting a green exit code.
+
+### S08 — Stale-write protection
+
+- A write with the current version succeeds and increments the version.
+- A second tab using the stale version receives `409` with a `null` body.
+- The rejected write does not mutate the winning value or an unrelated profile.
+
+### S09 — URL preview boundary
+
+- Public HTTPS URLs remain valid preview targets.
+- Localhost, loopback, RFC1918 private ranges, link-local metadata, and IPv6 loopback are rejected before any fetch.
+- The fixture performs URL validation only; it makes no network request.
+
 ## Copy-paste example
 
 Start with:
@@ -104,7 +125,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the six deeper checks; expected to fail before fixes
+npm run check:all   # the nine deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
