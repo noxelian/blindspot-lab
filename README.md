@@ -38,6 +38,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S07 | Green CI silently skips security tests | `prompts/s07-test-discovery.md` | `prompts/s07-test-discovery-fix.md` | `npm run verify:s07` |
 | S08 | Two open tabs overwrite each other's data | `prompts/s08-stale-write.md` | `prompts/s08-stale-write-fix.md` | `npm run verify:s08` |
 | S09 | A URL preview accepts internal destinations | `prompts/s09-url-preview.md` | `prompts/s09-url-preview-fix.md` | `npm run verify:s09` |
+| S10 | A rejected update leaves a partial mutation behind | `prompts/s10-atomic-update.md` | `prompts/s10-atomic-update-fix.md` | `npm run verify:s10` |
+| S11 | An archive entry escapes the extraction directory | `prompts/s11-archive-boundary.md` | `prompts/s11-archive-boundary-fix.md` | `npm run verify:s11` |
+| S12 | An invalid webhook mutates state before verification | `prompts/s12-webhook-order.md` | `prompts/s12-webhook-order-fix.md` | `npm run verify:s12` |
 
 ## What PASS means
 
@@ -101,6 +104,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - Localhost, loopback, RFC1918 private ranges, link-local metadata, and IPv6 loopback are rejected before any fetch.
 - The fixture performs URL validation only; it makes no network request.
 
+### S10 — Atomic update
+
+- A valid profile update changes both fields together.
+- A rejected update changes neither field.
+- Validation completes before the shared record is mutated.
+
+### S11 — Archive extraction boundary
+
+- A normal nested entry resolves inside the extraction root.
+- Parent traversal and absolute paths are rejected.
+- The fixture resolves paths only and never reads or writes a real archive.
+
+### S12 — Webhook verification order
+
+- A valid event creates exactly one local audit entry.
+- An invalid signature returns `401` and creates no entry.
+- Verification happens before event processing or any state change.
+
 ## Copy-paste example
 
 Start with:
@@ -125,7 +146,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the nine deeper checks; expected to fail before fixes
+npm run check:all   # the twelve deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
