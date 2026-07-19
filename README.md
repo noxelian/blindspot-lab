@@ -41,6 +41,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S10 | A rejected update leaves a partial mutation behind | `prompts/s10-atomic-update.md` | `prompts/s10-atomic-update-fix.md` | `npm run verify:s10` |
 | S11 | An archive entry escapes the extraction directory | `prompts/s11-archive-boundary.md` | `prompts/s11-archive-boundary-fix.md` | `npm run verify:s11` |
 | S12 | An invalid webhook mutates state before verification | `prompts/s12-webhook-order.md` | `prompts/s12-webhook-order-fix.md` | `npm run verify:s12` |
+| S13 | A shared cache key leaks another tenant's project | `prompts/s13-tenant-cache.md` | `prompts/s13-tenant-cache-fix.md` | `npm run verify:s13` |
+| S14 | An upload trusts a filename instead of its bytes | `prompts/s14-upload-content.md` | `prompts/s14-upload-content-fix.md` | `npm run verify:s14` |
+| S15 | An OAuth redirect prefix accepts an attacker origin | `prompts/s15-oauth-redirect.md` | `prompts/s15-oauth-redirect-fix.md` | `npm run verify:s15` |
 
 ## What PASS means
 
@@ -122,6 +125,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - An invalid signature returns `401` and creates no entry.
 - Verification happens before event processing or any state change.
 
+### S13 — Tenant-aware caching
+
+- Tenant A can read Tenant A's project through a warm or cold cache.
+- Tenant B receives `403` and no body for Tenant A's project, even after Tenant A warmed the cache.
+- Cache identity includes the authorization boundary; a shared object ID alone is not enough.
+
+### S14 — Upload content validation
+
+- A PNG filename with a valid PNG signature is accepted.
+- HTML bytes renamed to `.png` are rejected before storage or processing.
+- The fixture inspects local bytes only; it does not execute or upload the payload.
+
+### S15 — OAuth redirect allowlist
+
+- The exact registered HTTPS callback is accepted.
+- A lookalike attacker origin that merely starts with the allowed text is rejected.
+- URL origin and path are compared structurally instead of with string prefixes.
+
 ## Copy-paste example
 
 Start with:
@@ -146,7 +167,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the twelve deeper checks; expected to fail before fixes
+npm run check:all   # the fifteen deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
