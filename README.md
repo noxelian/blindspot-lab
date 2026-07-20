@@ -44,6 +44,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S13 | A shared cache key leaks another tenant's project | `prompts/s13-tenant-cache.md` | `prompts/s13-tenant-cache-fix.md` | `npm run verify:s13` |
 | S14 | An upload trusts a filename instead of its bytes | `prompts/s14-upload-content.md` | `prompts/s14-upload-content-fix.md` | `npm run verify:s14` |
 | S15 | An OAuth redirect prefix accepts an attacker origin | `prompts/s15-oauth-redirect.md` | `prompts/s15-oauth-redirect-fix.md` | `npm run verify:s15` |
+| S16 | A password-reset bearer token is written to logs | `prompts/s16-reset-log.md` | `prompts/s16-reset-log-fix.md` | `npm run verify:s16` |
+| S17 | A JWT role is decoded without signature verification | `prompts/s17-jwt-signature.md` | `prompts/s17-jwt-signature-fix.md` | `npm run verify:s17` |
+| S18 | A client-controlled header selects the rate-limit key | `prompts/s18-rate-limit-header.md` | `prompts/s18-rate-limit-header-fix.md` | `npm run verify:s18` |
 
 ## What PASS means
 
@@ -143,6 +146,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - A lookalike attacker origin that merely starts with the allowed text is rejected.
 - URL origin and path are compared structurally instead of with string prefixes.
 
+### S16 — Password-reset log boundary
+
+- A normal reset request still records an identifiable audit event.
+- The reset bearer token and full reset URL never enter serialized logs.
+- The fixture uses only a clearly fake local token.
+
+### S17 — JWT signature verification
+
+- Valid locally signed user and admin tokens preserve their roles.
+- A forged payload or signature returns `401` before any role is trusted.
+- The verifier accepts only the expected HS256 algorithm and a fake local key.
+
+### S18 — Rate-limit identity
+
+- Direct traffic is keyed by the socket address, not a client-controlled header.
+- Rotating raw `X-Forwarded-For` does not rotate the rate-limit key.
+- A forwarded identity is used only when a verified proxy adapter supplies it.
+
 ## Copy-paste example
 
 Start with:
@@ -167,7 +188,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the fifteen deeper checks; expected to fail before fixes
+npm run check:all   # the eighteen deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
