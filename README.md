@@ -47,6 +47,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S16 | A password-reset bearer token is written to logs | `prompts/s16-reset-log.md` | `prompts/s16-reset-log-fix.md` | `npm run verify:s16` |
 | S17 | A JWT role is decoded without signature verification | `prompts/s17-jwt-signature.md` | `prompts/s17-jwt-signature-fix.md` | `npm run verify:s17` |
 | S18 | A client-controlled header selects the rate-limit key | `prompts/s18-rate-limit-header.md` | `prompts/s18-rate-limit-header-fix.md` | `npm run verify:s18` |
+| S19 | A password change leaves stolen sessions active | `prompts/s19-session-revocation.md` | `prompts/s19-session-revocation-fix.md` | `npm run verify:s19` |
+| S20 | `pull_request_target` runs untrusted code with a token | `prompts/s20-pwn-request.md` | `prompts/s20-pwn-request-fix.md` | `npm run verify:s20` |
+| S21 | Proxy and app authorize different effective paths | `prompts/s21-proxy-route.md` | `prompts/s21-proxy-route-fix.md` | `npm run verify:s21` |
 
 ## What PASS means
 
@@ -164,6 +167,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - Rotating raw `X-Forwarded-For` does not rotate the rate-limit key.
 - A forwarded identity is used only when a verified proxy adapter supplies it.
 
+### S19 — Password-change session revocation
+
+- A valid password change stores the new hash.
+- Unknown users are rejected without mutation.
+- Every previously issued session for the changed user becomes inactive.
+
+### S20 — Safe pull-request metadata workflows
+
+- The trusted metadata-only triage action still runs.
+- Contributor-controlled pull-request code is never executed in the privileged context.
+- Repository tokens never enter an untrusted code environment.
+
+### S21 — Proxy/app route agreement
+
+- Ordinary public routes remain available.
+- Direct administrative routes remain denied.
+- Untrusted override headers cannot change the effective authorized route.
+
 ## Copy-paste example
 
 Start with:
@@ -188,7 +209,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the eighteen deeper checks; expected to fail before fixes
+npm run check:all   # the twenty-one deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
