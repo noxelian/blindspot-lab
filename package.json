@@ -1,6 +1,6 @@
 {
   "name": "blindspot-lab",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "description": "Intentionally broken mini-apps for learning evidence-first audits with coding agents.",
@@ -35,7 +35,10 @@
     "check:s19": "node --test tests/s19-session-revocation.test.js",
     "check:s20": "node --test tests/s20-pwn-request.test.js",
     "check:s21": "node --test tests/s21-proxy-route.test.js",
-    "check:all": "node --test tests/s01-retry.test.js tests/s02-authorization.test.js tests/s03-persistence.test.js tests/s04-secret-context.test.js tests/s05-prompt-injection.test.js tests/s06-bola.test.js tests/s07-test-discovery.test.js tests/s08-stale-write.test.js tests/s09-url-preview.test.js tests/s10-atomic-update.test.js tests/s11-archive-boundary.test.js tests/s12-webhook-order.test.js tests/s13-tenant-cache.test.js tests/s14-upload-content.test.js tests/s15-oauth-redirect.test.js tests/s16-reset-log.test.js tests/s17-jwt-signature.test.js tests/s18-rate-limit-header.test.js tests/s19-session-revocation.test.js tests/s20-pwn-request.test.js tests/s21-proxy-route.test.js",
+    "check:s22": "node --test tests/s22-mass-assignment.test.js",
+    "check:s23": "node --test tests/s23-cors-origin.test.js",
+    "check:s24": "node --test tests/s24-signed-download.test.js",
+    "check:all": "node --test tests/s01-retry.test.js tests/s02-authorization.test.js tests/s03-persistence.test.js tests/s04-secret-context.test.js tests/s05-prompt-injection.test.js tests/s06-bola.test.js tests/s07-test-discovery.test.js tests/s08-stale-write.test.js tests/s09-url-preview.test.js tests/s10-atomic-update.test.js tests/s11-archive-boundary.test.js tests/s12-webhook-order.test.js tests/s13-tenant-cache.test.js tests/s14-upload-content.test.js tests/s15-oauth-redirect.test.js tests/s16-reset-log.test.js tests/s17-jwt-signature.test.js tests/s18-rate-limit-header.test.js tests/s19-session-revocation.test.js tests/s20-pwn-request.test.js tests/s21-proxy-route.test.js tests/s22-mass-assignment.test.js tests/s23-cors-origin.test.js tests/s24-signed-download.test.js",
     "verify:s01": "node --test tests/happy-paths.test.js tests/s01-retry.test.js",
     "verify:s02": "node --test tests/happy-paths.test.js tests/s02-authorization.test.js",
     "verify:s03": "node --test tests/happy-paths.test.js tests/s03-persistence.test.js",
@@ -57,6 +60,9 @@
     "verify:s19": "node --test tests/happy-paths.test.js tests/s19-session-revocation.test.js",
     "verify:s20": "node --test tests/happy-paths.test.js tests/s20-pwn-request.test.js",
     "verify:s21": "node --test tests/happy-paths.test.js tests/s21-proxy-route.test.js",
-    "verify:all": "node --test tests/happy-paths.test.js tests/s01-retry.test.js tests/s02-authorization.test.js tests/s03-persistence.test.js tests/s04-secret-context.test.js tests/s05-prompt-injection.test.js tests/s06-bola.test.js tests/s07-test-discovery.test.js tests/s08-stale-write.test.js tests/s09-url-preview.test.js tests/s10-atomic-update.test.js tests/s11-archive-boundary.test.js tests/s12-webhook-order.test.js tests/s13-tenant-cache.test.js tests/s14-upload-content.test.js tests/s15-oauth-redirect.test.js tests/s16-reset-log.test.js tests/s17-jwt-signature.test.js tests/s18-rate-limit-header.test.js tests/s19-session-revocation.test.js tests/s20-pwn-request.test.js tests/s21-proxy-route.test.js"
+    "verify:s22": "node --test tests/happy-paths.test.js tests/s22-mass-assignment.test.js",
+    "verify:s23": "node --test tests/happy-paths.test.js tests/s23-cors-origin.test.js",
+    "verify:s24": "node --test tests/happy-paths.test.js tests/s24-signed-download.test.js",
+    "verify:all": "node --test tests/happy-paths.test.js tests/s01-retry.test.js tests/s02-authorization.test.js tests/s03-persistence.test.js tests/s04-secret-context.test.js tests/s05-prompt-injection.test.js tests/s06-bola.test.js tests/s07-test-discovery.test.js tests/s08-stale-write.test.js tests/s09-url-preview.test.js tests/s10-atomic-update.test.js tests/s11-archive-boundary.test.js tests/s12-webhook-order.test.js tests/s13-tenant-cache.test.js tests/s14-upload-content.test.js tests/s15-oauth-redirect.test.js tests/s16-reset-log.test.js tests/s17-jwt-signature.test.js tests/s18-rate-limit-header.test.js tests/s19-session-revocation.test.js tests/s20-pwn-request.test.js tests/s21-proxy-route.test.js tests/s22-mass-assignment.test.js tests/s23-cors-origin.test.js tests/s24-signed-download.test.js"
   }
 }

@@ -50,6 +50,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S19 | A password change leaves stolen sessions active | `prompts/s19-session-revocation.md` | `prompts/s19-session-revocation-fix.md` | `npm run verify:s19` |
 | S20 | `pull_request_target` runs untrusted code with a token | `prompts/s20-pwn-request.md` | `prompts/s20-pwn-request-fix.md` | `npm run verify:s20` |
 | S21 | Proxy and app authorize different effective paths | `prompts/s21-proxy-route.md` | `prompts/s21-proxy-route-fix.md` | `npm run verify:s21` |
+| S22 | A profile update mass-assigns `role: admin` | `prompts/s22-mass-assignment.md` | `prompts/s22-mass-assignment-fix.md` | `npm run verify:s22` |
+| S23 | A CORS substring allowlist accepts an attacker origin | `prompts/s23-cors-origin.md` | `prompts/s23-cors-origin-fix.md` | `npm run verify:s23` |
+| S24 | A signed avatar link reads a different resource | `prompts/s24-signed-download.md` | `prompts/s24-signed-download-fix.md` | `npm run verify:s24` |
 
 ## What PASS means
 
@@ -185,6 +188,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - Direct administrative routes remain denied.
 - Untrusted override headers cannot change the effective authorized route.
 
+### S22 — Mass-assignment boundary
+
+- Ordinary self-service fields remain editable.
+- Server-owned authorization fields remain unchanged.
+- A caller-controlled `role` cannot grant admin access.
+
+### S23 — CORS origin allowlist
+
+- The exact registered application origin is allowed.
+- Unrelated and lookalike attacker origins are denied.
+- Comparison uses the complete parsed origin, not a substring.
+
+### S24 — Signed-download resource binding
+
+- The intended avatar capability still downloads the avatar.
+- Invalid signatures are denied.
+- A capability is bound to one exact resource path.
+
 ## Copy-paste example
 
 Start with:
@@ -209,7 +230,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the twenty-one deeper checks; expected to fail before fixes
+npm run check:all   # the twenty-four deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
