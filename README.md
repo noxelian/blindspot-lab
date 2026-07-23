@@ -53,6 +53,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S22 | A profile update mass-assigns `role: admin` | `prompts/s22-mass-assignment.md` | `prompts/s22-mass-assignment-fix.md` | `npm run verify:s22` |
 | S23 | A CORS substring allowlist accepts an attacker origin | `prompts/s23-cors-origin.md` | `prompts/s23-cors-origin-fix.md` | `npm run verify:s23` |
 | S24 | A signed avatar link reads a different resource | `prompts/s24-signed-download.md` | `prompts/s24-signed-download-fix.md` | `npm run verify:s24` |
+| S25 | A proxy host poisons the password-reset link | `prompts/s25-reset-host.md` | `prompts/s25-reset-host-fix.md` | `npm run verify:s25` |
+| S26 | A successful password-reset token can be replayed | `prompts/s26-reset-replay.md` | `prompts/s26-reset-replay-fix.md` | `npm run verify:s26` |
+| S27 | Login preserves an attacker-known session ID | `prompts/s27-session-fixation.md` | `prompts/s27-session-fixation-fix.md` | `npm run verify:s27` |
 
 ## What PASS means
 
@@ -206,6 +209,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - Invalid signatures are denied.
 - A capability is bound to one exact resource path.
 
+### S25 — Password-reset origin
+
+- A normal reset email uses the documented trusted application origin.
+- A caller-controlled `X-Forwarded-Host` cannot move the reset token to another origin.
+- The fixture builds a fake local email object only; it sends no email and makes no network request.
+
+### S26 — Password-reset token replay
+
+- A valid local reset token changes the password once.
+- Unknown tokens are denied.
+- A successful token is invalidated before a second use.
+
+### S27 — Session fixation
+
+- An anonymous session can reach the login flow.
+- Successful login rotates to a different authenticated session ID.
+- The pre-login identifier is invalidated after the privilege change.
+
 ## Copy-paste example
 
 Start with:
@@ -230,7 +251,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the twenty-four deeper checks; expected to fail before fixes
+npm run check:all   # the twenty-seven deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
