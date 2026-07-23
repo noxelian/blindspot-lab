@@ -53,9 +53,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S22 | A profile update mass-assigns `role: admin` | `prompts/s22-mass-assignment.md` | `prompts/s22-mass-assignment-fix.md` | `npm run verify:s22` |
 | S23 | A CORS substring allowlist accepts an attacker origin | `prompts/s23-cors-origin.md` | `prompts/s23-cors-origin-fix.md` | `npm run verify:s23` |
 | S24 | A signed avatar link reads a different resource | `prompts/s24-signed-download.md` | `prompts/s24-signed-download-fix.md` | `npm run verify:s24` |
-| S25 | A proxy host poisons the password-reset link | `prompts/s25-reset-host.md` | `prompts/s25-reset-host-fix.md` | `npm run verify:s25` |
-| S26 | A successful password-reset token can be replayed | `prompts/s26-reset-replay.md` | `prompts/s26-reset-replay-fix.md` | `npm run verify:s26` |
-| S27 | Login preserves an attacker-known session ID | `prompts/s27-session-fixation.md` | `prompts/s27-session-fixation-fix.md` | `npm run verify:s27` |
+| S25 | A proxy host poisons the password-reset link | `challenges/25-reset-host/README.md` | `prompts/s25-reset-host.md` | `npm run verify:s25` |
+| S26 | A successful password-reset token can be replayed | `challenges/26-reset-replay/README.md` | `prompts/s26-reset-replay.md` | `npm run verify:s26` |
+| S27 | Login preserves an attacker-known session ID | `challenges/27-session-fixation/README.md` | `prompts/s27-session-fixation.md` | `npm run verify:s27` |
 
 ## What PASS means
 
