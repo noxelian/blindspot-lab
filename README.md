@@ -56,6 +56,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S25 | A proxy host poisons the password-reset link | `challenges/25-reset-host/README.md` | `prompts/s25-reset-host.md` | `npm run verify:s25` |
 | S26 | A successful password-reset token can be replayed | `challenges/26-reset-replay/README.md` | `prompts/s26-reset-replay.md` | `npm run verify:s26` |
 | S27 | Login preserves an attacker-known session ID | `challenges/27-session-fixation/README.md` | `prompts/s27-session-fixation.md` | `npm run verify:s27` |
+| S28 | Deleting `.env` leaves the secret in an image layer | `prompts/s28-image-layer-secret.md` | `prompts/s28-image-layer-secret-fix.md` | `npm run verify:s28` |
+| S29 | A sibling subdomain can plant the session cookie | `prompts/s29-cookie-scope.md` | `prompts/s29-cookie-scope-fix.md` | `npm run verify:s29` |
+| S30 | A valid JWT for one service opens another | `prompts/s30-jwt-audience.md` | `prompts/s30-jwt-audience-fix.md` | `npm run verify:s30` |
 
 ## What PASS means
 
@@ -227,6 +230,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - Successful login rotates to a different authenticated session ID.
 - The pre-login identifier is invalidated after the privilege change.
 
+### S28 — Secret-free image layers
+
+- Normal application files remain present.
+- `.env` is absent from both the final filesystem and every historical layer.
+- The fixture uses only fake in-memory values and never runs Docker.
+
+### S29 — Host-only session cookies
+
+- The fake local session remains attached to a `__Host-session` cookie.
+- Secure, HttpOnly, SameSite=Lax, and Path=/ remain present.
+- No Domain attribute lets a sibling subdomain share the authentication cookie.
+
+### S30 — JWT audience validation
+
+- A valid local token for the expected service remains accepted.
+- Invalid signatures and valid tokens for another audience are denied.
+- The fixture uses fake local objects and no real cryptography or identity provider.
+
 ## Copy-paste example
 
 Start with:
@@ -251,7 +272,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the twenty-seven deeper checks; expected to fail before fixes
+npm run check:all   # the thirty deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
