@@ -59,6 +59,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S28 | Deleting `.env` leaves the secret in an image layer | `prompts/s28-image-layer-secret.md` | `prompts/s28-image-layer-secret-fix.md` | `npm run verify:s28` |
 | S29 | A sibling subdomain can plant the session cookie | `prompts/s29-cookie-scope.md` | `prompts/s29-cookie-scope-fix.md` | `npm run verify:s29` |
 | S30 | A valid JWT for one service opens another | `prompts/s30-jwt-audience.md` | `prompts/s30-jwt-audience-fix.md` | `npm run verify:s30` |
+| S31 | An error response serializes the server environment | `prompts/s31-error-secret.md` | `prompts/s31-error-secret-fix.md` | `npm run verify:s31` |
+| S32 | A raw header grants internal-route access | `prompts/s32-internal-header.md` | `prompts/s32-internal-header-fix.md` | `npm run verify:s32` |
+| S33 | A reset token changes a different account | `prompts/s33-reset-subject.md` | `prompts/s33-reset-subject-fix.md` | `npm run verify:s33` |
 
 ## What PASS means
 
@@ -247,6 +250,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - A valid local token for the expected service remains accepted.
 - Invalid signatures and valid tokens for another audience are denied.
 - The fixture uses fake local objects and no real cryptography or identity provider.
+
+### S31 — Error-response secret boundary
+
+- Ordinary failures keep a stable status, code, and safe message.
+- The supplied environment object and its fake token never enter the client response.
+- The fixture does not read the real process environment or send a response over a network.
+
+### S32 — Verified internal identity
+
+- Public requests remain outside the internal route.
+- A verified proxy identity remains accepted.
+- A caller-controlled `X-Internal` header cannot grant access.
+
+### S33 — Password-reset subject binding
+
+- A valid token resets only its own fake local account.
+- Unknown or cross-account requests are rejected without mutation.
+- A denied cross-account attempt does not consume the legitimate token.
 
 ## Copy-paste example
 
