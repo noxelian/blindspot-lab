@@ -269,6 +269,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - Unknown or cross-account requests are rejected without mutation.
 - A denied cross-account attempt does not consume the legitimate token.
 
+### S34 — Token verification-key selection
+
+- A token signed by the configured local key remains accepted.
+- Unknown key identifiers remain denied.
+- An attacker-controlled inline token key can never replace the server allowlist.
+
+### S35 — Secret-free build artifacts
+
+- Normal distribution and public application files remain included.
+- Unrelated workspace notes remain excluded.
+- Environment files never enter a release artifact.
+
+### S36 — Webhook tenant binding
+
+- A verified local event updates only its own fake tenant.
+- Invalid signatures are denied without mutation.
+- A route parameter cannot redirect a verified event into another tenant.
+
 ## Copy-paste example
 
 Start with:
@@ -293,7 +311,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the thirty deeper checks; expected to fail before fixes
+npm run check:all   # the thirty-six deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
