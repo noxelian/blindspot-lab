@@ -62,6 +62,12 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S31 | An error response serializes the server environment | `prompts/s31-error-secret.md` | `prompts/s31-error-secret-fix.md` | `npm run verify:s31` |
 | S32 | A raw header grants internal-route access | `prompts/s32-internal-header.md` | `prompts/s32-internal-header-fix.md` | `npm run verify:s32` |
 | S33 | A reset token changes a different account | `prompts/s33-reset-subject.md` | `prompts/s33-reset-subject-fix.md` | `npm run verify:s33` |
+| S34 | An inline JWT key replaces the server allowlist | `prompts/s34-jwt-key-selection.md` | `prompts/s34-jwt-key-selection-fix.md` | `npm run verify:s34` |
+| S35 | A release artifact includes a fake environment file | `prompts/s35-artifact-secret.md` | `prompts/s35-artifact-secret-fix.md` | `npm run verify:s35` |
+| S36 | A verified webhook mutates the route-selected tenant | `prompts/s36-webhook-tenant.md` | `prompts/s36-webhook-tenant-fix.md` | `npm run verify:s36` |
+| S37 | A server-only key ships in the client bundle | `prompts/s37-client-bundle-secret.md` | `prompts/s37-client-bundle-secret-fix.md` | `npm run verify:s37` |
+| S38 | An image filename becomes shell syntax | `prompts/s38-image-command-injection.md` | `prompts/s38-image-command-injection-fix.md` | `npm run verify:s38` |
+| S39 | An OAuth callback ignores one-time state | `prompts/s39-oauth-state.md` | `prompts/s39-oauth-state-fix.md` | `npm run verify:s39` |
 
 ## What PASS means
 
@@ -287,6 +293,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - Invalid signatures are denied without mutation.
 - A route parameter cannot redirect a verified event into another tenant.
 
+### S37 — Client-bundle secret boundary
+
+- Public runtime settings remain available to the client.
+- Server-only configuration never enters serialized browser data.
+- The fixture uses only fake local values and no real bundler or environment.
+
+### S38 — Structured image-process arguments
+
+- A normal filename produces the documented executable and arguments.
+- Shell control text remains one inert filename argument.
+- The fixture returns a plan and never launches a process.
+
+### S39 — One-time OAuth state binding
+
+- Only the exact pending state can link a provider identity.
+- A mismatch is denied without mutation.
+- An accepted state is consumed before mutation and cannot be replayed.
+
 ## Copy-paste example
 
 Start with:
@@ -311,7 +335,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the thirty-six deeper checks; expected to fail before fixes
+npm run check:all   # the thirty-nine deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
