@@ -68,6 +68,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S37 | A server-only key ships in the client bundle | `prompts/s37-client-bundle-secret.md` | `prompts/s37-client-bundle-secret-fix.md` | `npm run verify:s37` |
 | S38 | An image filename becomes shell syntax | `prompts/s38-image-command-injection.md` | `prompts/s38-image-command-injection-fix.md` | `npm run verify:s38` |
 | S39 | An OAuth callback ignores one-time state | `prompts/s39-oauth-state.md` | `prompts/s39-oauth-state-fix.md` | `npm run verify:s39` |
+| S40 | A valid signed webhook executes outside its replay window | `prompts/s40-webhook-replay.md` | `prompts/s40-webhook-replay-fix.md` | `npm run verify:s40` |
+| S41 | A short API-key prefix authenticates the wrong owner | `prompts/s41-api-key-prefix.md` | `prompts/s41-api-key-prefix-fix.md` | `npm run verify:s41` |
+| S42 | A rotated refresh token remains reusable | `prompts/s42-refresh-reuse.md` | `prompts/s42-refresh-reuse-fix.md` | `npm run verify:s42` |
 
 ## What PASS means
 
@@ -311,6 +314,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - A mismatch is denied without mutation.
 - An accepted state is consumed before mutation and cannot be replayed.
 
+### S40 — Webhook freshness and replay
+
+- A fresh signed local event is accepted once.
+- An event older than five minutes or dated in the future is denied.
+- A consumed event ID cannot mutate the ledger again.
+
+### S41 — Full API-key identity
+
+- The complete fake key authenticates its own record.
+- Two records may share a display prefix without sharing identity.
+- A colliding but unknown complete key is denied.
+
+### S42 — Refresh-token family reuse
+
+- An unused fake refresh token rotates once.
+- Its parent is consumed before the child is returned.
+- Parent reuse revokes the family and denies every child.
+
 ## Copy-paste example
 
 Start with:
@@ -335,7 +356,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the thirty-nine deeper checks; expected to fail before fixes
+npm run check:all   # the forty-two deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
