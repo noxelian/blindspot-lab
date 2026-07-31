@@ -7,6 +7,9 @@ import {loadDraft, saveDraft} from "../src/web/saveDraft.js";
 import {updateProfile} from "../src/api/profile.js";
 import {discoverTestFiles} from "../src/ci/discoverTestFiles.js";
 import {validatePreviewUrl} from "../src/security/validatePreviewUrl.js";
+import {applyJsonProfileUpdate} from "../src/security/applyJsonProfileUpdate.js";
+import {runAliasedReports} from "../src/graphql/runAliasedReports.js";
+import {buildDownloadHeaders} from "../src/http/buildDownloadHeaders.js";
 
 test("one order request creates one visible order", () => {
   const database = createDatabase();
@@ -45,4 +48,27 @@ test("one profile edit with the current version succeeds", () => {
 
 test("a normal public HTTPS URL is accepted for preview", () => {
   assert.equal(validatePreviewUrl("https://example.com/launch").ok, true);
+});
+
+test("a canonical local JSON profile update succeeds", () => {
+  const profile = {role: "user", theme: "light"};
+  assert.equal(
+    applyJsonProfileUpdate({rawBody: '{"role":"user","theme":"dark"}', profile}).status,
+    200,
+  );
+  assert.equal(profile.theme, "dark");
+});
+
+test("one local GraphQL-style report stays inside the budget", () => {
+  const ledger = [];
+  const limit = {remaining: 2};
+  assert.equal(runAliasedReports({aliases: ["reportA"], limit, ledger}).status, 200);
+  assert.deepEqual(ledger, ["reportA"]);
+});
+
+test("a normal local download filename produces one header", () => {
+  assert.equal(
+    buildDownloadHeaders("report.csv")["content-disposition"],
+    'attachment; filename="report.csv"',
+  );
 });

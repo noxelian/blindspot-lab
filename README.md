@@ -71,6 +71,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S40 | A valid signed webhook executes outside its replay window | `prompts/s40-webhook-replay.md` | `prompts/s40-webhook-replay-fix.md` | `npm run verify:s40` |
 | S41 | A short API-key prefix authenticates the wrong owner | `prompts/s41-api-key-prefix.md` | `prompts/s41-api-key-prefix-fix.md` | `npm run verify:s41` |
 | S42 | A rotated refresh token remains reusable | `prompts/s42-refresh-reuse.md` | `prompts/s42-refresh-reuse-fix.md` | `npm run verify:s42` |
+| S43 | Duplicate JSON keys cross the auth boundary | `prompts/s43-json-duplicate-key.md` | `prompts/s43-json-duplicate-key-fix.md` | `npm run verify:s43` |
+| S44 | GraphQL aliases bypass the work limit | `prompts/s44-graphql-alias-limit.md` | `prompts/s44-graphql-alias-limit-fix.md` | `npm run verify:s44` |
+| S45 | A filename injects response headers | `prompts/s45-crlf-header.md` | `prompts/s45-crlf-header-fix.md` | `npm run verify:s45` |
 
 ## What PASS means
 
@@ -332,6 +335,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - Its parent is consumed before the child is returned.
 - Parent reuse revokes the family and denies every child.
 
+### S43 — Duplicate JSON authorization keys
+
+- A canonical user profile update remains available.
+- Duplicate top-level authorization keys are denied before mutation.
+- Authorization and mutation use one parsed object.
+
+### S44 — GraphQL alias work limits
+
+- One report alias consumes one budget unit.
+- An over-budget alias batch is rejected without partial execution.
+- Every accepted alias is charged before its work runs.
+
+### S45 — Filename response splitting
+
+- Normal local filenames still produce one attachment header.
+- CRLF and other control characters cannot create a second header.
+- Quotes remain inside one encoded filename parameter.
+
 ## Copy-paste example
 
 Start with:
@@ -356,7 +377,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the forty-two deeper checks; expected to fail before fixes
+npm run check:all   # the forty-five deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
