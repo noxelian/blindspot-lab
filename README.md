@@ -74,6 +74,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S43 | Duplicate JSON keys cross the auth boundary | `prompts/s43-json-duplicate-key.md` | `prompts/s43-json-duplicate-key-fix.md` | `npm run verify:s43` |
 | S44 | GraphQL aliases bypass the work limit | `prompts/s44-graphql-alias-limit.md` | `prompts/s44-graphql-alias-limit-fix.md` | `npm run verify:s44` |
 | S45 | A filename injects response headers | `prompts/s45-crlf-header.md` | `prompts/s45-crlf-header-fix.md` | `npm run verify:s45` |
+| S46 | An RSA public key becomes an HMAC secret | `prompts/s46-jwt-algorithm-confusion.md` | `prompts/s46-jwt-algorithm-confusion-fix.md` | `npm run verify:s46` |
+| S47 | A reset token leaks through the Referer header | `prompts/s47-reset-referrer.md` | `prompts/s47-reset-referrer-fix.md` | `npm run verify:s47` |
+| S48 | DNS rebinding turns a public preview into SSRF | `prompts/s48-dns-rebinding-ssrf.md` | `prompts/s48-dns-rebinding-ssrf-fix.md` | `npm run verify:s48` |
 
 ## What PASS means
 
@@ -353,6 +356,24 @@ Red output during the audit is expected. Green output after the authorized fix i
 - CRLF and other control characters cannot create a second header.
 - Quotes remain inside one encoded filename parameter.
 
+### S46 — JWT algorithm binding
+
+- A token using the configured RS256 algorithm remains accepted.
+- HS256 cannot reinterpret the configured RSA public key as an HMAC secret.
+- Verification binds one trusted algorithm to one compatible key type before trusting claims.
+
+### S47 — Password-reset Referer boundary
+
+- A reset page can load same-origin assets without exposing its bearer token.
+- Cross-origin requests never receive a reset URL in the Referer header.
+- The page uses a no-referrer policy before any subresource is requested.
+
+### S48 — DNS-rebinding SSRF boundary
+
+- A public HTTPS preview target remains available.
+- The address actually used for the connection is validated, not only an earlier DNS answer.
+- Loopback and private addresses are rejected after resolution and before the fetch adapter runs.
+
 ## Copy-paste example
 
 Start with:
@@ -377,7 +398,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the forty-five deeper checks; expected to fail before fixes
+npm run check:all   # the forty-eight deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
