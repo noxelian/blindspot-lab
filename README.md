@@ -77,6 +77,9 @@ Red output during the audit is expected. Green output after the authorized fix i
 | S46 | An RSA public key becomes an HMAC secret | `prompts/s46-jwt-algorithm-confusion.md` | `prompts/s46-jwt-algorithm-confusion-fix.md` | `npm run verify:s46` |
 | S47 | A reset token leaks through the Referer header | `prompts/s47-reset-referrer.md` | `prompts/s47-reset-referrer-fix.md` | `npm run verify:s47` |
 | S48 | DNS rebinding turns a public preview into SSRF | `prompts/s48-dns-rebinding-ssrf.md` | `prompts/s48-dns-rebinding-ssrf-fix.md` | `npm run verify:s48` |
+| S49 | One GraphQL request hides an oversized operation batch | `prompts/s49-graphql-batch-limit.md` | `prompts/s49-graphql-batch-limit-fix.md` | `npm run verify:s49` |
+| S50 | A recursive merge creates inherited admin state | `prompts/s50-prototype-pollution.md` | `prompts/s50-prototype-pollution-fix.md` | `npm run verify:s50` |
+| S51 | Unicode normalization bypasses an identity rule | `prompts/s51-unicode-identity.md` | `prompts/s51-unicode-identity-fix.md` | `npm run verify:s51` |
 
 ## What PASS means
 
@@ -398,7 +401,7 @@ The challenge branch must remain useful, so its initial checks fail by design. Y
 
 ```bash
 npm run happy       # only the visible happy paths
-npm run check:all   # the forty-eight deeper checks; expected to fail before fixes
+npm run check:all   # the fifty-one deeper checks; expected to fail before fixes
 npm run verify:all  # happy paths plus every deeper check
 ```
 
